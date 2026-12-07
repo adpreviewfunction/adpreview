@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ad.size" content="width=970,height=250">
+
+  <title>Dacia Striker Multitab</title>
+
+  <style>* {
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+html,
+body {
+    width: 970px;
+    height: 250px;
+    overflow: hidden;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#banner {
+    position: relative;
+    width: 970px;
+    height: 250px;
+    overflow: hidden;
+    background: rgb(21, 21, 21);
+    color: rgb(255, 255, 255);
+}
+#visual {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 970px;
+    height: 250px;
+    overflow: hidden;
+    transition: width 0.55s ease 0s;
+    -webkit-transition: width 0.55s ease 0s;
+    -moz-transition: width 0.55s ease 0s;
+}
+#banner.open #visual {
+    width: 780px;
+}
+.scene {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    overflow: hidden;
+    transition: opacity 0.45s ease 0s;
+    -webkit-transition: opacity 0.45s ease 0s;
+    -moz-transition: opacity 0.45s ease 0s;
+    pointer-events: none;
+}
+.scene.active {
+    opacity: 1;
+}
+.scene img,
+.scene video {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+.scene video {
+    opacity: 0;
+    transition: opacity 0.4s ease 0s;
+    -webkit-transition: opacity 0.4s ease 0s;
+    -moz-transition: opacity 0.4s ease 0s;
+}
+.scene video.playing {
+    opacity: 1;
+}
+#hero img {
+    object-position: center center;
+}
+#roof img,
+#trunk img {
+    object-position: center 53%;
+}
+#hybrid {
+    background: rgb(255, 255, 255);
+}
+#hybrid img {
+    object-fit: contain;
+    object-position: right center;
+}
+#safety img {
+    object-position: center 47%;
+}
+#roof.active img {
+    animation: 3s ease-out 0s 1 normal both roofZoom;
+    -webkit-animation: 3s ease-out 0s 1 normal both roofZoom;
+    -moz-animation: 3s ease-out 0s 1 normal both roofZoom;
+}
+#trunk.active img {
+    animation: 3s ease-out 0s 1 normal both trunkZoom;
+    -webkit-animation: 3s ease-out 0s 1 normal both trunkZoom;
+    -moz-animation: 3s ease-out 0s 1 normal both trunkZoom;
+}
+#hybrid.active img {
+    animation: 0.85s ease 0s 1 normal both engineAppear;
+    -webkit-animation: 0.85s ease 0s 1 normal both engineAppear;
+    -moz-animation: 0.85s ease 0s 1 normal both engineAppear;
+}
+@keyframes roofZoom {
+    0% {
+        transform: scale(1.045);
+        -webkit-transform: scale(1.045);
+        -moz-transform: scale(1.045);
+    }
+    100% {
+        transform: scale(1);
+        -webkit-transform: scale(1);
+        -moz-transform: scale(1);
+    }
+}
+@-webkit-keyframes roofZoom {
+    0% {
+        -webkit-transform: scale(1.045);
+    }
+    100% {
+        -webkit-transform: scale(1);
+    }
+}
+@-moz-keyframes roofZoom {
+    0% {
+        -moz-transform: scale(1.045);
+    }
+    100% {
+        -moz-transform: scale(1);
+    }
+}
+@keyframes trunkZoom {
+    0% {
+        transform: scale(1);
+        -webkit-transform: scale(1);
+        -moz-transform: scale(1);
+    }
+    100% {
+        transform: scale(1.035);
+        -webkit-transform: scale(1.035);
+        -moz-transform: scale(1.035);
+    }
+}
+@-webkit-keyframes trunkZoom {
+    0% {
+        -webkit-transform: scale(1);
+    }
+    100% {
+        -webkit-transform: scale(1.035);
+    }
+}
+@-moz-keyframes trunkZoom {
+    0% {
+        -moz-transform: scale(1);
+    }
+    100% {
+        -moz-transform: scale(1.035);
+    }
+}
+@keyframes engineAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(25px);
+        -webkit-transform: translateX(25px);
+        -moz-transform: translateX(25px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0px);
+        -webkit-transform: translateX(0px);
+        -moz-transform: translateX(0px);
+    }
+}
+@-webkit-keyframes engineAppear {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateX(25px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateX(0px);
+    }
+}
+@-moz-keyframes engineAppear {
+    0% {
+        opacity: 0;
+        -moz-transform: translateX(25px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateX(0px);
+    }
+}
+#shade {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.76) 0%, rgba(0, 0, 0, 0.47) 29%, rgba(0, 0, 0, 0.13) 52%, transparent 83%);
+    pointer-events: none;
+    z-index: 5;
+}
+#banner.tech #shade {
+    background: linear-gradient(90deg, rgb(21, 23, 23) 0%, rgb(48, 51, 51) 31%, rgba(20, 23, 23, 0.7) 43%, transparent 76%);
+}
+#banner.final #visual .scene.active img {
+    filter: blur(3px) brightness(0.62);
+    -webkit-filter: blur(3px) brightness(0.62);
+}
+#brand {
+    position: absolute;
+    left: 32px;
+    top: 19px;
+    width: 108px;
+    height: 36px;
+    z-index: 15;
+    pointer-events: none;
+}
+#brand img {
+    display: block;
+    width: 108px;
+    height: 36px;
+    object-fit: contain;
+    object-position: left center;
+}
+#intro {
+    position: absolute;
+    left: 32px;
+    top: 76px;
+    z-index: 10;
+    pointer-events: none;
+    transition: opacity 0.5s ease 0s, transform 0.5s ease 0s;
+    -webkit-transition: opacity 0.5s ease 0s, transform 0.5s ease 0s;
+    -moz-transition: opacity 0.5s ease 0s, transform 0.5s ease 0s;
+}
+#introTitle {
+    font-size: 35px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -1px;
+    animation: 0.8s ease 0s 1 normal both introTitle;
+    -webkit-animation: 0.8s ease 0s 1 normal both introTitle;
+    -moz-animation: 0.8s ease 0s 1 normal both introTitle;
+}
+#introSubtitle {
+    margin-top: 5px;
+    font-size: 29px;
+    font-weight: 400;
+    letter-spacing: -0.6px;
+    animation: 0.9s ease 0.4s 1 normal both introSubtitle;
+    -webkit-animation: 0.9s ease 0.4s 1 normal both introSubtitle;
+    -moz-animation: 0.9s ease 0.4s 1 normal both introSubtitle;
+}
+#intro.hidden {
+    opacity: 0;
+    transform: translateX(-15px);
+    -webkit-transform: translateX(-15px);
+    -moz-transform: translateX(-15px);
+}
+@keyframes introTitle {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+        -webkit-transform: translateY(12px);
+        -moz-transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+}
+@-webkit-keyframes introTitle {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0px);
+    }
+}
+@-moz-keyframes introTitle {
+    0% {
+        opacity: 0;
+        -moz-transform: translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateY(0px);
+    }
+}
+@keyframes introSubtitle {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+        -webkit-transform: translateY(10px);
+        -moz-transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+}
+@-webkit-keyframes introSubtitle {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0px);
+    }
+}
+@-moz-keyframes introSubtitle {
+    0% {
+        opacity: 0;
+        -moz-transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateY(0px);
+    }
+}
+#copy {
+    position: absolute;
+    left: 32px;
+    top: 85px;
+    width: 400px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+}
+#copy.visible {
+    opacity: 1;
+}
+#headline {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    line-height: 1.1;
+}
+#headline.enter-up {
+    animation: 0.65s ease 0s 1 normal both titleUp;
+    -webkit-animation: 0.65s ease 0s 1 normal both titleUp;
+    -moz-animation: 0.65s ease 0s 1 normal both titleUp;
+}
+#headline.enter-left {
+    animation: 0.65s ease 0s 1 normal both titleLeft;
+    -webkit-animation: 0.65s ease 0s 1 normal both titleLeft;
+    -moz-animation: 0.65s ease 0s 1 normal both titleLeft;
+}
+#headline.enter-fade {
+    animation: 0.8s ease 0s 1 normal both titleFade;
+    -webkit-animation: 0.8s ease 0s 1 normal both titleFade;
+    -moz-animation: 0.8s ease 0s 1 normal both titleFade;
+}
+@keyframes titleUp {
+    0% {
+        opacity: 0;
+        transform: translateY(17px);
+        -webkit-transform: translateY(17px);
+        -moz-transform: translateY(17px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+}
+@-webkit-keyframes titleUp {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(17px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0px);
+    }
+}
+@-moz-keyframes titleUp {
+    0% {
+        opacity: 0;
+        -moz-transform: translateY(17px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateY(0px);
+    }
+}
+@keyframes titleLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-17px);
+        -webkit-transform: translateX(-17px);
+        -moz-transform: translateX(-17px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0px);
+        -webkit-transform: translateX(0px);
+        -moz-transform: translateX(0px);
+    }
+}
+@-webkit-keyframes titleLeft {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateX(-17px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateX(0px);
+    }
+}
+@-moz-keyframes titleLeft {
+    0% {
+        opacity: 0;
+        -moz-transform: translateX(-17px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateX(0px);
+    }
+}
+@keyframes titleFade {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@-webkit-keyframes titleFade {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+@-moz-keyframes titleFade {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+#features {
+    display: flex;
+    gap: 5px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+.feature {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 3px 5px;
+    font-size: 10px;
+    line-height: 13px;
+    background: rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+    opacity: 0;
+    animation: 0.45s ease 0s 1 normal both featureUp;
+    -webkit-animation: 0.45s ease 0s 1 normal both featureUp;
+    -moz-animation: 0.45s ease 0s 1 normal both featureUp;
+}
+@keyframes featureUp {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+        -webkit-transform: translateY(10px);
+        -moz-transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+}
+@-webkit-keyframes featureUp {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0px);
+    }
+}
+@-moz-keyframes featureUp {
+    0% {
+        opacity: 0;
+        -moz-transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateY(0px);
+    }
+}
+.counter {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+#discover {
+    position: absolute;
+    left: 32px;
+    top: 165px;
+    width: 104px;
+    height: 32px;
+    border: 0px;
+    background: rgb(178, 214, 52);
+    color: rgb(24, 32, 13);
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: background 0.2s ease 0s;
+    -webkit-transition: background 0.2s ease 0s;
+    -moz-transition: background 0.2s ease 0s;
+}
+#banner.open #discover {
+    opacity: 1;
+    visibility: visible;
+}
+#discover.appear {
+    animation: 0.5s ease 0s 1 normal both buttonAppear;
+    -webkit-animation: 0.5s ease 0s 1 normal both buttonAppear;
+    -moz-animation: 0.5s ease 0s 1 normal both buttonAppear;
+}
+@keyframes buttonAppear {
+    0% {
+        opacity: 0;
+        transform: translateY(9px);
+        -webkit-transform: translateY(9px);
+        -moz-transform: translateY(9px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+}
+@-webkit-keyframes buttonAppear {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(9px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateY(0px);
+    }
+}
+@-moz-keyframes buttonAppear {
+    0% {
+        opacity: 0;
+        -moz-transform: translateY(9px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateY(0px);
+    }
+}
+#discover:hover {
+    background: rgb(199, 234, 67);
+}
+#discover span {
+    display: inline-block;
+    margin-left: 3px;
+    transition: transform 0.2s ease 0s;
+    -webkit-transition: transform 0.2s ease 0s;
+    -moz-transition: transform 0.2s ease 0s;
+}
+#discover:hover span {
+    transform: translateX(4px);
+    -webkit-transform: translateX(4px);
+    -moz-transform: translateX(4px);
+}
+#tabs {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+    width: 190px;
+    height: 250px;
+    background: rgb(52, 55, 42);
+    transform: translateX(190px);
+    -webkit-transform: translateX(190px);
+    -moz-transform: translateX(190px);
+    transition: transform 0.55s ease 0s;
+    -webkit-transition: transform 0.55s ease 0s;
+    -moz-transition: transform 0.55s ease 0s;
+    z-index: 40;
+}
+#banner.open #tabs {
+    transform: translateX(0px);
+    -webkit-transform: translateX(0px);
+    -moz-transform: translateX(0px);
+}
+.tab {
+    display: block;
+    position: relative;
+    width: 190px;
+    height: 50px;
+    text-align: left;
+    padding-left: 18px;
+    background: rgb(52, 55, 42);
+    color: white;
+    border-width: 0px 0px 1px;
+    border-top-style: initial;
+    border-right-style: initial;
+    border-left-style: initial;
+    border-top-color: initial;
+    border-right-color: initial;
+    border-left-color: initial;
+    border-image: initial;
+    border-bottom-style: solid;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background 0.2s ease 0s, color 0.2s ease 0s;
+    -webkit-transition: background 0.2s ease 0s, color 0.2s ease 0s;
+    -moz-transition: background 0.2s ease 0s, color 0.2s ease 0s;
+}
+.tab:hover {
+    background: rgb(80, 86, 61);
+}
+.tab.active {
+    background: rgb(178, 214, 52);
+    color: rgb(22, 27, 10);
+}
+.tab:focus {
+    outline: none;
+}
+.tab:focus-visible {
+    outline: white solid 2px;
+    outline-offset: -3px;
+}
+.bar {
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    width: 0px;
+    height: 3px;
+    background: rgb(113, 138, 37);
+    pointer-events: none;
+}
+#focus {
+    position: absolute;
+    left: 310px;
+    top: 25px;
+    width: 350px;
+    height: 200px;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 6;
+}
+.corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+}
+.corner-tl {
+    top: 0px;
+    left: 0px;
+    border-top: 1px solid rgb(208, 232, 103);
+    border-left: 1px solid rgb(208, 232, 103);
+}
+.corner-tr {
+    top: 0px;
+    right: 0px;
+    border-top: 1px solid rgb(208, 232, 103);
+    border-right: 1px solid rgb(208, 232, 103);
+}
+.corner-bl {
+    bottom: 0px;
+    left: 0px;
+    border-bottom: 1px solid rgb(208, 232, 103);
+    border-left: 1px solid rgb(208, 232, 103);
+}
+.corner-br {
+    bottom: 0px;
+    right: 0px;
+    border-bottom: 1px solid rgb(208, 232, 103);
+    border-right: 1px solid rgb(208, 232, 103);
+}
+#banner.safe #focus {
+    animation: 0.8s ease 0s 1 normal both cameraFocus;
+    -webkit-animation: 0.8s ease 0s 1 normal both cameraFocus;
+    -moz-animation: 0.8s ease 0s 1 normal both cameraFocus;
+}
+@keyframes cameraFocus {
+    0% {
+        opacity: 0;
+        transform: scale(1.12);
+        -webkit-transform: scale(1.12);
+        -moz-transform: scale(1.12);
+    }
+    65% {
+        opacity: 1;
+        transform: scale(0.98);
+        -webkit-transform: scale(0.98);
+        -moz-transform: scale(0.98);
+    }
+    100% {
+        opacity: 0.9;
+        transform: scale(1);
+        -webkit-transform: scale(1);
+        -moz-transform: scale(1);
+    }
+}
+@-webkit-keyframes cameraFocus {
+    0% {
+        opacity: 0;
+        -webkit-transform: scale(1.12);
+    }
+    65% {
+        opacity: 1;
+        -webkit-transform: scale(0.98);
+    }
+    100% {
+        opacity: 0.9;
+        -webkit-transform: scale(1);
+    }
+}
+@-moz-keyframes cameraFocus {
+    0% {
+        opacity: 0;
+        -moz-transform: scale(1.12);
+    }
+    65% {
+        opacity: 1;
+        -moz-transform: scale(0.98);
+    }
+    100% {
+        opacity: 0.9;
+        -moz-transform: scale(1);
+    }
+}
+#recording {
+    position: absolute;
+    top: 9px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    opacity: 0;
+}
+#recordDot {
+    width: 6px;
+    height: 6px;
+    background: rgb(255, 68, 68);
+    border-radius: 50%;
+}
+#banner.safe #recording {
+    animation: 0.5s ease 0.5s 1 normal both titleFade;
+    -webkit-animation: 0.5s ease 0.5s 1 normal both titleFade;
+    -moz-animation: 0.5s ease 0.5s 1 normal both titleFade;
+}
+#banner.safe #recordDot {
+    animation: 1s linear 0s infinite normal none recordBlink;
+    -webkit-animation: 1s linear 0s infinite normal none recordBlink;
+    -moz-animation: 1s linear 0s infinite normal none recordBlink;
+}
+@keyframes recordBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+@-webkit-keyframes recordBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+@-moz-keyframes recordBlink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+#scan {
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 336px;
+    height: 1px;
+    background: rgb(209, 233, 122);
+    box-shadow: rgba(210, 235, 120, 0.5) 0px 0px 7px;
+    opacity: 0;
+}
+#banner.safe #scan {
+    animation: 2s ease 0.6s 1 normal both scanLine;
+    -webkit-animation: 2s ease 0.6s 1 normal both scanLine;
+    -moz-animation: 2s ease 0.6s 1 normal both scanLine;
+}
+@keyframes scanLine {
+    0% {
+        opacity: 0;
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+    }
+    15% {
+        opacity: 0.6;
+    }
+    85% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(185px);
+        -webkit-transform: translateY(185px);
+        -moz-transform: translateY(185px);
+    }
+}
+@-webkit-keyframes scanLine {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateY(0px);
+    }
+    15% {
+        opacity: 0.6;
+    }
+    85% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0;
+        -webkit-transform: translateY(185px);
+    }
+}
+@-moz-keyframes scanLine {
+    0% {
+        opacity: 0;
+        -moz-transform: translateY(0px);
+    }
+    15% {
+        opacity: 0.6;
+    }
+    85% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0;
+        -moz-transform: translateY(185px);
+    }
+}
+#cross {
+    position: absolute;
+    top: 91px;
+    left: 166px;
+    width: 18px;
+    height: 18px;
+    opacity: 0;
+}
+#crossHorizontal {
+    position: absolute;
+    left: 0px;
+    top: 8px;
+    width: 18px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.8);
+}
+#crossVertical {
+    position: absolute;
+    top: 0px;
+    left: 8px;
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.8);
+}
+#banner.safe #cross {
+    animation: 0.4s ease 0.4s 1 normal both titleFade;
+    -webkit-animation: 0.4s ease 0.4s 1 normal both titleFade;
+    -moz-animation: 0.4s ease 0.4s 1 normal both titleFade;
+}
+#recordTime {
+    position: absolute;
+    bottom: 9px;
+    right: 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.9);
+    font-variant-numeric: tabular-nums;
+}
+#exit {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 970px;
+    height: 250px;
+    z-index: 20;
+    cursor: pointer;
+}
+#banner.open #exit {
+    width: 780px;
+}
+#movie {
+    position: absolute;
+    left: 400px;
+    top: 65px;
+    width: 360px;
+    height: 120px;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 25;
+    box-shadow: rgba(0, 0, 0, 0.4) 0px 5px 16px;
+    cursor: pointer;
+    background: rgb(21, 21, 21);
+}
+#banner.final #movie {
+    opacity: 1;
+    visibility: visible;
+    animation: 0.7s ease 0s 1 normal both movieAppear;
+    -webkit-animation: 0.7s ease 0s 1 normal both movieAppear;
+    -moz-animation: 0.7s ease 0s 1 normal both movieAppear;
+}
+@keyframes movieAppear {
+    0% {
+        opacity: 0;
+        transform: translateX(20px);
+        -webkit-transform: translateX(20px);
+        -moz-transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0px);
+        -webkit-transform: translateX(0px);
+        -moz-transform: translateX(0px);
+    }
+}
+@-webkit-keyframes movieAppear {
+    0% {
+        opacity: 0;
+        -webkit-transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        -webkit-transform: translateX(0px);
+    }
+}
+@-moz-keyframes movieAppear {
+    0% {
+        opacity: 0;
+        -moz-transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        -moz-transform: translateX(0px);
+    }
+}
+#movie video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+#note {
+    position: absolute;
+    left: 32px;
+    bottom: 8px;
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.63);
+    z-index: 18;
+    pointer-events: none;
+}</style>
+<style>#pagedeck { overflow: hidden !important; }</style></head>
+
+<body>
+
+  <div id="banner">
+
+    <div id="visual">
+
+      <!-- AÇILIŞ -->
+
+      <div class="scene active" id="hero">
+
+        <img src="hero.jpg" alt="Dacia Striker" draggable="false">
+
+      </div>
+
+      <!-- TASARIM -->
+
+      <div class="scene" id="design">
+
+        <img src="design.jpg" alt="Tasarım">
+
+        <video id="designVideo" src="design_video.mp4" poster="design.jpg" muted="" playsinline="" preload="auto" loop="">
+        </video>
+
+      </div>
+
+      <!-- PANORAMİK TAVAN -->
+
+      <div class="scene" id="roof">
+
+        <img src="9974a83e3c.webp" alt="Panoramik tavan">
+
+      </div>
+
+      <!-- BAGAJ -->
+
+      <div class="scene" id="trunk">
+
+        <img src="panoramic_interior.jpg" alt="Bagaj">
+
+      </div>
+
+      <!-- HYBRID -->
+
+      <div class="scene" id="hybrid">
+
+        <img src="hybrid_chassis.jpg" alt="Hybrid motor">
+
+      </div>
+
+      <!-- GÜVENLİK -->
+
+      <div class="scene" id="safety">
+
+        <img src="park_assist.jpg" alt="Güvenlik">
+
+      </div>
+
+      <div id="shade"></div>
+
+      <!-- KAMERA KAYIT EFEKTİ -->
+
+      <div id="focus">
+
+        <div class="corner corner-tl"></div>
+
+        <div class="corner corner-tr"></div>
+
+        <div class="corner corner-bl"></div>
+
+        <div class="corner corner-br"></div>
+
+        <div id="recording">
+
+          <span id="recordDot"></span>
+
+          <span>REC</span>
+
+        </div>
+
+        <div id="scan"></div>
+
+        <div id="cross">
+
+          <div id="crossHorizontal"></div>
+
+          <div id="crossVertical"></div>
+
+        </div>
+
+        <div id="recordTime">
+          00:00:00
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LOGO -->
+
+    <div id="brand">
+
+      <img src="striker_wordmark.png" alt="Dacia Striker">
+
+    </div>
+
+    <!-- GİRİŞ -->
+
+    <div id="intro">
+
+      <div id="introTitle">
+        Dacia Striker.
+      </div>
+
+      <div id="introSubtitle">
+        Keşfetmeye hazır.
+      </div>
+
+    </div>
+
+    <!-- TAB METİNLERİ -->
+
+    <div id="copy">
+
+      <div id="headline"></div>
+
+      <div id="features"></div>
+
+    </div>
+
+    <div id="exit"></div>
+
+    <!-- KEŞFET -->
+
+    <button id="discover" type="button">
+
+      Keşfet <span>→</span>
+
+    </button>
+
+    <!-- FİNAL VİDEOSU -->
+
+    <div id="movie">
+
+      <video id="finalVideo" src="design_video.mp4" poster="design.jpg" muted="" playsinline="" preload="auto" loop="">
+      </video>
+
+    </div>
+
+    <!-- TAB MENÜSÜ -->
+
+    <div id="tabs">
+
+      <button class="tab" type="button">
+
+        TASARIM
+
+        <span class="bar"></span>
+
+      </button>
+
+      <button class="tab" type="button">
+
+        PANORAMİK TAVAN
+
+        <span class="bar"></span>
+
+      </button>
+
+      <button class="tab" type="button">
+
+        BAGAJ
+
+        <span class="bar"></span>
+
+      </button>
+
+      <button class="tab" type="button">
+
+        HYBRID
+
+        <span class="bar"></span>
+
+      </button>
+
+      <button class="tab" type="button">
+
+        GÜVENLİK
+
+        <span class="bar"></span>
+
+      </button>
+
+    </div>
+
+    <div id="note">
+
+      * Gösterilen araç ve özellikler Türkiye’de satışta olmayabilir.
+
+    </div>
+
+  </div>
+
+  <script>
+
+    var clickTag = "https://www.dacia.com.tr/";
+
+    (function () {
+
+      function el(id) {
+
+        return document.getElementById(id);
+
+      }
+
+      /* ELEMENTLER */
+
+      var banner = el("banner");
+      var intro = el("intro");
+      var copy = el("copy");
+      var headline = el("headline");
+      var features = el("features");
+      var discover = el("discover");
+
+      var dv = el("designVideo");
+      var fv = el("finalVideo");
+
+      var scenes = document.querySelectorAll(".scene");
+      var tabs = document.querySelectorAll(".tab");
+      var bars = document.querySelectorAll(".bar");
+
+      var recordTime = el("recordTime");
+
+      /* TAB İÇERİKLERİ */
+
+      var slides = [
+
+        {
+          scene: "design",
+          title: "Zarafet ve sağlamlık",
+          animation: "enter-up",
+          items: [
+            {
+              value: 4.62,
+              decimals: 2,
+              suffix: " m uzunluk"
+            },
+            {
+              value: 19,
+              decimals: 0,
+              suffix: "″ jantlar"
+            }
+          ]
+        },
+
+        {
+          scene: "roof",
+          title: "Işıkla dolu yolculuklar",
+          animation: "enter-up",
+          items: [
+            {
+              text: "Panoramik cam tavan"
+            },
+            {
+              text: "UV koruma"
+            }
+          ]
+        },
+
+        {
+          scene: "trunk",
+          title: "",
+          animation: "enter-up",
+          count: 1621,
+          suffix: " L’ye varan bagaj",
+          items: [
+            {
+              text: "Eller serbest elektrikli bagaj kapağı"
+            },
+            {
+              text: "Modüler taban"
+            }
+          ]
+        },
+
+        {
+          scene: "hybrid",
+          title: "Kendinden şarjlı hybrid",
+          animation: "enter-left",
+          items: [
+            {
+              prefix: "Hybrid ",
+              value: 155,
+              decimals: 0
+            },
+            {
+              prefix: "Hybrid ",
+              value: 150,
+              decimals: 0,
+              suffix: " 4x4"
+            },
+            {
+              prefix: "Mild hybrid-G ",
+              value: 140,
+              decimals: 0
+            }
+          ]
+        },
+
+        {
+          scene: "safety",
+          title: "Gönül rahatlığıyla sür",
+          animation: "enter-fade",
+          items: [
+            {
+              text: "Multiview kamera"
+            },
+            {
+              text: "Adaptif hız sabitleyici"
+            }
+          ]
+        }
+
+      ];
+
+      /* SÜRELER */
+
+      var INTRO_TIME = 2500;
+
+      var duration = [
+        3000,
+        3000,
+        3000,
+        3000,
+        3000
+      ];
+
+      /* DURUM */
+
+      var current = -1;
+      var started = false;
+
+      var timer = null;
+      var copyTimer = null;
+      var barTimer = null;
+      var recordTimer = null;
+
+      var animationFrames = [];
+      var delayedAnimations = [];
+
+      /* ZAMANLAYICILARI TEMİZLE */
+
+      function clear() {
+
+        clearTimeout(timer);
+        clearTimeout(copyTimer);
+        clearTimeout(barTimer);
+
+        clearInterval(recordTimer);
+
+        for (
+          var i = 0;
+          i < animationFrames.length;
+          i++
+        ) {
+
+          cancelAnimationFrame(
+            animationFrames[i]
+          );
+
+        }
+
+        for (
+          var j = 0;
+          j < delayedAnimations.length;
+          j++
+        ) {
+
+          clearTimeout(
+            delayedAnimations[j]
+          );
+
+        }
+
+        animationFrames = [];
+        delayedAnimations = [];
+
+      }
+
+      /* SAYI FORMATLAMA */
+
+      function formatNumber(value, decimals) {
+
+        return value.toLocaleString(
+          "tr-TR",
+          {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
+          }
+        );
+
+      }
+
+      /* SAYI ARTIŞ ANİMASYONU */
+
+      function countUp(
+        element,
+        target,
+        decimals,
+        time,
+        delay
+      ) {
+
+        var delayed = setTimeout(function () {
+
+          var startTime = null;
+
+          function step(timestamp) {
+
+            if (startTime === null) {
+
+              startTime = timestamp;
+
+            }
+
+            var progress =
+              (timestamp - startTime) / time;
+
+            progress = Math.min(
+              progress,
+              1
+            );
+
+            var eased =
+              1 - Math.pow(
+                1 - progress,
+                3
+              );
+
+            var value =
+              target * eased;
+
+            if (decimals === 0) {
+
+              value = Math.floor(value);
+
+            }
+
+            element.textContent =
+              formatNumber(
+                value,
+                decimals
+              );
+
+            if (progress < 1) {
+
+              animationFrames.push(
+                requestAnimationFrame(step)
+              );
+
+            } else {
+
+              element.textContent =
+                formatNumber(
+                  target,
+                  decimals
+                );
+
+            }
+
+          }
+
+          animationFrames.push(
+            requestAnimationFrame(step)
+          );
+
+        }, delay || 0);
+
+        delayedAnimations.push(delayed);
+
+      }
+
+      /* VİDEO OYNATMA */
+
+      function play(v) {
+
+        v.muted = true;
+        v.defaultMuted = true;
+
+        try {
+
+          if (v.readyState > 0) {
+
+            v.currentTime = 0;
+
+          }
+
+          var p = v.play();
+
+          if (
+            p &&
+            typeof p.catch === "function"
+          ) {
+
+            p.catch(function (e) {
+
+              console.warn(
+                "Video:",
+                e
+              );
+
+            });
+
+          }
+
+        } catch (e) {
+
+          console.warn(e);
+
+        }
+
+      }
+
+      function stop() {
+
+        dv.pause();
+
+        dv.classList.remove("playing");
+
+        fv.pause();
+
+      }
+
+      dv.addEventListener(
+        "playing",
+        function () {
+
+          if (current === 0) {
+
+            dv.classList.add("playing");
+
+          }
+
+        }
+      );
+
+      dv.addEventListener(
+        "error",
+        function () {
+
+          dv.classList.remove("playing");
+
+        }
+      );
+
+      /* SAHNE DEĞİŞTİRME */
+
+      function scene(id) {
+
+        var selected = el(id);
+
+        if (!selected) {
+
+          return;
+
+        }
+
+        var img =
+          selected.querySelector("img");
+
+        if (
+          img &&
+          img.complete &&
+          img.naturalWidth === 0
+        ) {
+
+          console.error(
+            "Görsel yüklenemedi:",
+            img.src
+          );
+
+          return;
+
+        }
+
+        for (
+          var i = 0;
+          i < scenes.length;
+          i++
+        ) {
+
+          scenes[i].classList.remove(
+            "active"
+          );
+
+        }
+
+        selected.offsetWidth;
+
+        selected.classList.add(
+          "active"
+        );
+
+      }
+
+      /* ÖZELLİK KUTUSU OLUŞTUR */
+
+      function createFeature(data, index) {
+
+        var item =
+          document.createElement("span");
+
+        item.className = "feature";
+
+        item.style.animationDelay =
+          (0.3 + index * 0.14) + "s";
+
+        if (
+          typeof data.value === "number"
+        ) {
+
+          if (data.prefix) {
+
+            item.appendChild(
+              document.createTextNode(
+                data.prefix
+              )
+            );
+
+          }
+
+          var number =
+            document.createElement("span");
+
+          number.className = "counter";
+
+          number.textContent =
+            formatNumber(
+              0,
+              data.decimals || 0
+            );
+
+          item.appendChild(number);
+
+          if (data.suffix) {
+
+            item.appendChild(
+              document.createTextNode(
+                data.suffix
+              )
+            );
+
+          }
+
+          countUp(
+            number,
+            data.value,
+            data.decimals || 0,
+            1100,
+            400 + index * 150
+          );
+
+        } else {
+
+          item.textContent =
+            data.text || "";
+
+        }
+
+        features.appendChild(item);
+
+      }
+
+      /* METİN ANİMASYONLARI */
+
+      function setCopy(slide) {
+
+        copy.classList.remove(
+          "visible"
+        );
+
+        headline.className = "";
+
+        copyTimer = setTimeout(function () {
+
+          headline.textContent = "";
+
+          features.textContent = "";
+
+          if (
+            typeof slide.count === "number"
+          ) {
+
+            var number =
+              document.createElement("span");
+
+            number.className =
+              "counter";
+
+            number.textContent =
+              "0";
+
+            headline.appendChild(number);
+
+            headline.appendChild(
+              document.createTextNode(
+                slide.suffix || ""
+              )
+            );
+
+            countUp(
+              number,
+              slide.count,
+              0,
+              1500,
+              150
+            );
+
+          } else {
+
+            headline.textContent =
+              slide.title;
+
+          }
+
+          headline.offsetWidth;
+
+          headline.classList.add(
+            slide.animation || "enter-up"
+          );
+
+          for (
+            var i = 0;
+            i < slide.items.length;
+            i++
+          ) {
+
+            createFeature(
+              slide.items[i],
+              i
+            );
+
+          }
+
+          copy.classList.add(
+            "visible"
+          );
+
+          discover.classList.remove(
+            "appear"
+          );
+
+          discover.offsetWidth;
+
+          discover.classList.add(
+            "appear"
+          );
+
+        }, 140);
+
+      }
+
+      /* KAMERA KAYIT SÜRESİ */
+
+      function startRecording() {
+
+        clearInterval(recordTimer);
+
+        var start =
+          Date.now();
+
+        recordTime.textContent =
+          "00:00:00";
+
+        recordTimer = setInterval(function () {
+
+          if (current !== 4) {
+
+            clearInterval(recordTimer);
+
+            return;
+
+          }
+
+          var elapsed =
+            Math.floor(
+              (Date.now() - start) / 100
+            );
+
+          var seconds =
+            Math.floor(elapsed / 10);
+
+          var frames =
+            Math.floor(
+              (elapsed % 10) * 2.5
+            );
+
+          var secondText =
+            seconds < 10
+              ? "0" + seconds
+              : String(seconds);
+
+          var frameText =
+            frames < 10
+              ? "0" + frames
+              : String(frames);
+
+          recordTime.textContent =
+            "00:" +
+            secondText +
+            ":" +
+            frameText;
+
+        }, 100);
+
+      }
+
+      /* TAB PROGRESS BAR */
+
+      function progress(index) {
+
+        for (
+          var i = 0;
+          i < tabs.length;
+          i++
+        ) {
+
+          tabs[i].classList.toggle(
+            "active",
+            i === index
+          );
+
+          bars[i].style.transition =
+            "none";
+
+          bars[i].style.width =
+            "0px";
+
+        }
+
+        if (index < 0) {
+
+          return;
+
+        }
+
+        bars[index].offsetWidth;
+
+        barTimer = setTimeout(function () {
+
+          bars[index].style.transition =
+            "width " +
+            duration[index] +
+            "ms linear";
+
+          bars[index].style.width =
+            "100%";
+
+        }, 25);
+
+      }
+
+      /* TAB GÖSTER */
+
+      function show(index) {
+
+        if (!slides[index]) {
+
+          return;
+
+        }
+
+        clear();
+
+        stop();
+
+        current = index;
+
+        intro.classList.add(
+          "hidden"
+        );
+
+        banner.classList.add(
+          "open"
+        );
+
+        banner.classList.remove(
+          "final"
+        );
+
+        banner.classList.remove(
+          "safe"
+        );
+
+        banner.classList.toggle(
+          "tech",
+          index === 3
+        );
+
+        banner.offsetWidth;
+
+        banner.classList.toggle(
+          "safe",
+          index === 4
+        );
+
+        scene(
+          slides[index].scene
+        );
+
+        setCopy(
+          slides[index]
+        );
+
+        progress(index);
+
+        if (index === 0) {
+
+          play(dv);
+
+        }
+
+        if (index === 4) {
+
+          startRecording();
+
+        }
+
+        timer = setTimeout(function () {
+
+          if (
+            index < slides.length - 1
+          ) {
+
+            show(index + 1);
+
+          } else {
+
+            finish();
+
+          }
+
+        }, duration[index]);
+
+      }
+
+      /* FİNAL EKRANI */
+
+      function finish() {
+
+        clear();
+
+        stop();
+
+        current = -1;
+
+        intro.classList.add(
+          "hidden"
+        );
+
+        banner.classList.remove(
+          "tech"
+        );
+
+        banner.classList.remove(
+          "safe"
+        );
+
+        banner.classList.add(
+          "open"
+        );
+
+        banner.classList.add(
+          "final"
+        );
+
+        scene("hero");
+
+        setCopy({
+          title: "Yeni Dacia Striker",
+          animation: "enter-up",
+          items: []
+        });
+
+        progress(-1);
+
+        play(fv);
+
+      }
+
+      /* YÖNLENDİRME */
+
+      function exit() {
+
+        if (
+          typeof Enabler !== "undefined" &&
+          typeof Enabler.exit === "function"
+        ) {
+
+          Enabler.exit("Main Exit");
+
+        } else {
+
+          window.open(
+            window.clickTag || clickTag,
+            "_blank"
+          );
+
+        }
+
+      }
+
+      el("exit").addEventListener(
+        "click",
+        exit
+      );
+
+      discover.addEventListener(
+        "click",
+        exit
+      );
+
+      el("movie").addEventListener(
+        "click",
+        exit
+      );
+
+      /* HOVER VE TIKLAMA */
+
+      for (
+        var i = 0;
+        i < tabs.length;
+        i++
+      ) {
+
+        (function (index) {
+
+          tabs[index].addEventListener(
+            "mouseenter",
+            function () {
+
+              if (
+                started &&
+                current !== index
+              ) {
+
+                show(index);
+
+              }
+
+            }
+          );
+
+          tabs[index].addEventListener(
+            "click",
+            function () {
+
+              show(index);
+
+            }
+          );
+
+        })(i);
+
+      }
+
+      /* OTOMATİK BAŞLANGIÇ */
+
+      function start() {
+
+        if (started) {
+
+          return;
+
+        }
+
+        started = true;
+
+        timer = setTimeout(function () {
+
+          show(0);
+
+        }, INTRO_TIME);
+
+      }
+
+      if (
+        document.readyState === "loading"
+      ) {
+
+        document.addEventListener(
+          "DOMContentLoaded",
+          start
+        );
+
+      } else {
+
+        start();
+
+      }
+
+    })();
+
+  </script>
+
+
+
+</body></html>
